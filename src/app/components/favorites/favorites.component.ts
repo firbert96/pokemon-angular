@@ -48,7 +48,7 @@ export class FavoritesComponent implements OnInit, OnDestroy {
   }
 
   initialize(): void {
-    this.infiniteLoadService.toggleScrollPosition();
+    this.infiniteLoadService.scrollToTop();
     this.generalService.favorite$.subscribe(() => {
       this.load.full = true;
       this.loadMoreFavoriteData();

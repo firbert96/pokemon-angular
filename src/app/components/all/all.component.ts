@@ -50,12 +50,12 @@ export class AllComponent implements OnInit, OnDestroy {
   }
 
   initialize(): void {
-    this.infiniteLoadService.toggleScrollPosition();
+    this.infiniteLoadService.scrollToTop();
     this.load.full = true;
-    this.getList();
-    this.generalService.listDataFilter$.subscribe(value => {
+    this.subscriptions.push(this.generalService.listDataFilter$.subscribe(value => {
       this.items = value;
-    });
+    }));
+    this.getList();
   }
 
   setTypeValue(event: string): void {
@@ -76,9 +76,11 @@ export class AllComponent implements OnInit, OnDestroy {
           };
           this.generalService.setListDataFilter(item);
         })
-        if(this.items.length === 12) {
-          this.filteredData = this.items;
-        }
+        this.setFilteredData();
+      },
+      error: (error) => {
+        console.error(error);
+        this.setFilteredData();
       },
     });
     this.subscriptions.push(s);
@@ -107,7 +109,6 @@ export class AllComponent implements OnInit, OnDestroy {
     this.load.part = true;
     setTimeout(() => {
       this.getList();
-      this.setFilteredData();
     }, 2000);
   }
 
