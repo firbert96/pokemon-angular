@@ -5,7 +5,7 @@ describe('InfiniteLoadService', () => {
   let scrollToSpy: jasmine.Spy;
 
   beforeEach(() => {
-    scrollToSpy = spyOn(window, 'scrollTo').and.callFake(() => {});
+    scrollToSpy = spyOn(window, 'scrollTo').and.stub();
 
     // Mock document.documentElement.scrollHeight
     Object.defineProperty(document.documentElement, 'scrollHeight', { value: 1000, writable: true });

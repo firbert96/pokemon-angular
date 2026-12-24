@@ -7,8 +7,10 @@
       matInput
       [formControl]="type"
       [matAutocomplete]="auto">
-    <mat-autocomplete #auto="matAutocomplete">
-      <mat-option [value]="option" *ngFor="let option of types; trackBy: trackById">{{option | capitalize}}</mat-option>
-    </mat-autocomplete>
-  </mat-form-field>
-</form>
+      <mat-autocomplete #auto="matAutocomplete">
+        @for (option of types; track $index) {
+          <mat-option [value]="option">{{option | capitalize}}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+  </form>

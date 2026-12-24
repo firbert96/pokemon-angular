@@ -29,7 +29,7 @@ describe('CapitalizePipe', () => {
   });
 
   it('should handle null input', () => {
-    const result = pipe.transform(null as any);
+    const result = pipe.transform(null);
     expect(result).toBeNull();
   });
 });

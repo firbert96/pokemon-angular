@@ -1,6 +1,6 @@
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { CommonModule } from '@angular/common';
+
 import { ListDataFilter, ListOutput } from '../../interfaces/api';
 import { allTypesPlaceholder, inc, threshold } from '../../data/data';
 import { GeneralService } from '../../services/general.service';
@@ -10,21 +10,18 @@ import { ApiService } from '../../services/api.service';
 import { EmptyStateComponent } from '../empty-state/empty-state.component';
 import { DetailComponent } from '../detail/detail.component';
 import { MatGridListModule } from '@angular/material/grid-list';
-import { MatIconModule } from '@angular/material/icon';
 import { InfiniteLoadService } from '../../services/infinite-load.service';
 @Component({
   selector: 'app-all',
-  standalone: true,
   imports: [
-    CommonModule,
     LoadingComponent,
     SearchTypeComponent,
     DetailComponent,
     MatGridListModule,
-    MatIconModule,
-    EmptyStateComponent,
+    EmptyStateComponent
   ],
   templateUrl: './all.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './all.component.scss'
 })
 export class AllComponent implements OnInit, OnDestroy {
@@ -68,7 +65,7 @@ export class AllComponent implements OnInit, OnDestroy {
   }
 
   getList(): void {
-    const s = this.apiService.getData(`/pokemon?limit=${this.limit}&offset=${this.items.length}`).subscribe({
+    const s = this.apiService.getData<ListOutput>(`/pokemon?limit=${this.limit}&offset=${this.items.length}`).subscribe({
       next: (value:ListOutput) => {
         value.results.forEach((x)=>{
           const item: ListDataFilter = {
@@ -122,11 +119,6 @@ export class AllComponent implements OnInit, OnDestroy {
     if (scrollHeight - (scrollTop + clientHeight) < threshold) {
       this.loadMoreFilteredData();
     }
-  }
-
-  // function placeholder
-  trackById(index: number): number {
-    return index;
   }
 
   ngOnDestroy(): void {

@@ -1,55 +1,61 @@
 <mat-card class="card" appearance="raised">
-  <ng-container *ngIf="data">
+  @if (data) {
     <mat-card-header>
-      <mat-card-title fxLayout="row" fxLayoutAlign="space-between center">
+      <mat-card-title>
         <div class="title">{{name}}</div>
-        <div class="favorite-icon" (click)="favoriteClick()"
-          (keypress)="onKeyPress($event)"
-          (keydown)="onKeyDown($event)"
-          (keyup)="onKeyUp($event)">
-          <span class="material-icons" *ngIf="favorite">
-            favorite
-          </span>
-          <span class="material-symbols-outlined" *ngIf="!favorite">
-            favorite
-          </span>
-        </div>
+        <button type="button" class="favorite-icon" (click)="favoriteClick()"
+          aria-label="Favorite" [attr.aria-pressed]="favorite">
+          @if (favorite) {
+            <span class="material-icons">
+              favorite
+            </span>
+          } @else {
+            <span class="material-symbols-outlined">
+              favorite
+            </span>
+          }
+        </button>
       </mat-card-title>
-      <mat-card-subtitle fxLayout="row" fxLayoutAlign="center center">
-        <mat-chip-set fxLayout="row" fxLayoutAlign="center center">
-          <mat-chip class="type" *ngFor="let t of types; trackBy: trackById">{{t.type.name}}</mat-chip>
+      <mat-card-subtitle>
+        <mat-chip-set>
+          @for (t of types; track $index) {
+            <mat-chip class="type">{{t.type.name}}</mat-chip>
+          }
         </mat-chip-set>
       </mat-card-subtitle>
     </mat-card-header>
     <img (click)="togglePlayPause()"
+      (keydown.enter)="togglePlayPause()"
+      (keydown.space)="$event.preventDefault(); togglePlayPause()"
+      tabindex="0"
+      role="button"
+      aria-label="Play Pokémon cry"
       mat-card-image
       [class.shake]="isPlaying"
       [src]="data.sprites.front_default"
       alt="pokemon img"
       matTooltip="Click me :)"
       [matTooltipPosition]="'below'"
-      (keypress)="onKeyPress($event)"
-      (keydown)="onKeyDown($event)"
-      (keyup)="onKeyUp($event)"
     >
     <audio #audio controls hidden>
       <source [src]="urlSound" type="audio/ogg">
       Your browser does not support the audio element.
     </audio>
     <mat-card-content>
-      <div class="m-2" *ngFor="let item of detail; trackBy: trackById">
-        {{ item.key }}: {{ item.value }}
-      </div>
+      @for (item of detail; track $index) {
+        <div class="m-2">
+          {{ item.key }}: {{ item.value }}
+        </div>
+      }
     </mat-card-content>
-  </ng-container>
-  <ng-container *ngIf="!data">
-    <ngx-skeleton-loader count="2" animation="progress" />
-    <ngx-skeleton-loader animation="progress"
-      [theme]="{
-        width: '100%',
-        height: '25vh',
-      }"
-    ></ngx-skeleton-loader>
-    <ngx-skeleton-loader count="8" animation="progress" />
-  </ng-container>
+  } @else {
+      <ngx-skeleton-loader count="2" animation="progress" />
+      <ngx-skeleton-loader animation="progress"
+        [theme]="{
+          width: '100%',
+          height: '25vh',
+        }"
+      ></ngx-skeleton-loader>
+      <ngx-skeleton-loader count="8" animation="progress" />
+  }
 </mat-card>

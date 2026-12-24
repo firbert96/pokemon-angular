@@ -1,14 +1,22 @@
 <div class="container" (scroll)="onScroll()">
   <app-search-type (typeValue)="setTypeValue($event)"></app-search-type>
-  <mat-grid-list cols="6" rowHeight="70vh" *ngIf="!load.full && favoritedData.length > 0">
-    <ng-container *ngFor="let item of favoritedData; trackBy: trackById">
-      <mat-grid-tile *ngIf="item.favorite && (typeValue === allTypesPlaceholder || item.types.includes(typeValue))"
-        [colspan]="1"
-        [rowspan]="1">
-        <app-detail [urlParams]="item.url" [favorite]="true"></app-detail>
-      </mat-grid-tile>
-    </ng-container>
-  </mat-grid-list>
-  <app-empty-state *ngIf="!load.full && favoritedData.length === 0"></app-empty-state>
-  <app-loading *ngIf="load.part || load.full"></app-loading>
+  @if (!load.full && favoritedData.length > 0) {
+    <mat-grid-list cols="6" rowHeight="70vh">
+      @for (item of favoritedData; track $index) {
+        @if (item.favorite && (typeValue === allTypesPlaceholder || item.types.includes(typeValue))) {
+          <mat-grid-tile
+            [colspan]="1"
+            [rowspan]="1">
+            <app-detail [urlParams]="item.url" [favorite]="true"></app-detail>
+          </mat-grid-tile>
+        }
+      }
+    </mat-grid-list>
+  }
+  @if (!load.full && favoritedData.length === 0) {
+    <app-empty-state></app-empty-state>
+  }
+  @if (load.part || load.full) {
+    <app-loading></app-loading>
+  }
 </div>

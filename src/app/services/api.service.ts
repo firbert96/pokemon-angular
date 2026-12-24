@@ -11,8 +11,8 @@ export class ApiService {
   constructor(private http: HttpClient) { }
 
   // GET request
-  getData(params:string = ''): Observable<any> {
-    return this.http.get<any>(`${this.url}${params}`);
+  getData<T>(params = ''): Observable<T> {
+    return this.http.get<T>(`${this.url}${params}`);
   }
 
 }

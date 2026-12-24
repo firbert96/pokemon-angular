@@ -18,7 +18,7 @@ export class GeneralService {
   }
 
   setTypesStr(url: string, typesStr:string ): void {
-    let list = this._listDataFilter.getValue();
+    const list = this._listDataFilter.getValue();
     const idx = list.findIndex(x=>x.url===url);
     list[idx].types = typesStr;
     this._listDataFilter.next(list);
@@ -30,7 +30,7 @@ export class GeneralService {
     updatedItems = flag ? [...currentItems, url] : currentItems.filter(x => x !== url);
     this._favorite.next(updatedItems);
 
-    let list = this._listDataFilter.getValue();
+    const list = this._listDataFilter.getValue();
     const idx = list.findIndex(x=>x.url===url);
     if (idx !== -1) {
       list[idx].favorite = flag;

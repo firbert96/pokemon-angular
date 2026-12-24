@@ -1,38 +1,29 @@
-import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ApiService } from '../../services/api.service';
 import { Subscription } from 'rxjs';
 import { DetailLiteOutput, DetailOutput, Types } from '../../interfaces/api';
 import { baseURL } from '../../data/data';
 import { MatCardModule } from '@angular/material/card';
-import { CommonModule } from '@angular/common';
-import { MatGridListModule } from '@angular/material/grid-list';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { FlexLayoutModule } from '@angular/flex-layout';
+
 import { MatChipsModule } from '@angular/material/chips';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { GeneralService } from '../../services/general.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
 @Component({
   selector: 'app-detail',
-  standalone: true,
   imports: [
     MatCardModule,
-    CommonModule,
-    MatGridListModule,
-    MatIconModule,
-    MatButtonModule,
-    FlexLayoutModule,
     MatChipsModule,
     NgxSkeletonLoaderModule,
-    MatTooltipModule,
+    MatTooltipModule
   ],
   templateUrl: './detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './detail.component.scss'
 })
 export class DetailComponent implements OnInit, OnDestroy {
-  @Input() urlParams: string = '';
-  @Input() favorite: boolean = false;
+  @Input() urlParams = '';
+  @Input() favorite = false;
   data!: DetailOutput;
   detail: DetailLiteOutput[] = [];
   name = '';
@@ -51,7 +42,7 @@ export class DetailComponent implements OnInit, OnDestroy {
 
   getData(): void {
     const params = this.urlParams.replace(this.url,'');
-    const s = this.apiService.getData(params).subscribe({
+    const s = this.apiService.getData<DetailOutput>(params).subscribe({
       next: (value:DetailOutput) => {
         this.data = value;
         this.setDetail();
@@ -160,17 +151,6 @@ export class DetailComponent implements OnInit, OnDestroy {
   favoriteClick(): void {
     this.generalService.setFavoritesFlag(this.urlParams, !this.favorite);
   }
-
-  // function placeholder
-  trackById(index: number): number {
-    return index;
-  }
-
-  onKeyPress(event: KeyboardEvent): void {}
-
-  onKeyDown(event: KeyboardEvent): void {}
-
-  onKeyUp(event: KeyboardEvent): void {}
 
   ngOnDestroy(): void {
     this.subscriptions.forEach(el=>{el.unsubscribe()})

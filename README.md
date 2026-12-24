@@ -1,11 +1,10 @@
 # PokemonAngular
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.6. This code made by hand.
+This project uses [Angular CLI](https://github.com/angular/angular-cli).
 
 ## Install
 
-Node version 20 LTS -> 20.15.1
-Angular/cli version 18 -> npm install -g @angular/cli@18
+Use the Node.js version in `.node-version` and run `npm ci`.
 
 ## Figma
 
@@ -21,7 +20,9 @@ Run `ng generate component <component-name> --skip-tests` to generate a new comp
 
 ## Build
 
-Run `npm run build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm run build` to build the project. The deployable browser files are generated in `dist/pokemon-angular/browser`.
+
+For Cloudflare Pages, use `npm run build` as the build command and `dist/pokemon-angular/browser` as the output directory. The production branch is `master`, and the custom domain is `pokemon.firbert.my.id`.
 
 ## Running unit tests
 

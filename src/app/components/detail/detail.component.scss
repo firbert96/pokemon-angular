@@ -8,6 +8,18 @@ mat-card-header {
   justify-content: center;
 }
 
+mat-card-title,
+mat-card-subtitle,
+mat-chip-set {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+mat-card-title {
+  justify-content: space-between;
+}
+
 .title {
   margin-right: 5%;
   text-transform: capitalize;
@@ -59,6 +71,9 @@ mat-card-content {
 }
 
 .favorite-icon {
+  background: none;
+  border: 0;
+  padding: 0;
   cursor: pointer;
 }
 

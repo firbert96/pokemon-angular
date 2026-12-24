@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+
+import { Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
@@ -11,18 +11,17 @@ import { ApiService } from '../../services/api.service';
 import { ListOutput } from '../../interfaces/api';
 @Component({
   selector: 'app-search-type',
-  standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatAutocompleteModule,
     ReactiveFormsModule,
-    CapitalizePipe,
+    CapitalizePipe
   ],
   templateUrl: './search-type.component.html',
-  styleUrl: './search-type.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './search-type.component.scss'
 })
 export class SearchTypeComponent implements OnInit, OnDestroy  {
   @Output() typeValue: EventEmitter<string> = new EventEmitter<string>();
@@ -43,7 +42,7 @@ export class SearchTypeComponent implements OnInit, OnDestroy  {
   }
 
   getTypes(): void {
-    const s = this.apiService.getData('/type').subscribe({
+    const s = this.apiService.getData<ListOutput>('/type').subscribe({
       next: (value:ListOutput) => {
        this.types.push(allTypesPlaceholder);
         value.results.forEach((x)=>{
@@ -53,11 +52,6 @@ export class SearchTypeComponent implements OnInit, OnDestroy  {
       error: (error) => { console.error(error)},
     });
     this.subscriptions.push(s);
-  }
-
-  // function placeholder
-  trackById(index: number): number {
-    return index;
   }
 
   ngOnDestroy(): void {
